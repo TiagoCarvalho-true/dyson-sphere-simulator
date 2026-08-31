@@ -1,0 +1,34 @@
+[project]
+name = "esfera-dyson"
+version = "1.0.0"
+description = "Simulação 3D de uma Esfera de Dyson com Relatividade Geral"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Projeto Esfera de Dyson" },
+]
+
+dependencies = [
+    "open3d>=0.18.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "einsteinpy>=0.4.0",
+    "rebound>=4.0.0",
+    "astropy>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "matplotlib>=3.8.0",
+]
+
+[project.scripts]
+dyson-sim = "main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["physics", "visualization"]
